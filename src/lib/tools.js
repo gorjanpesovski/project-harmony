@@ -1,17 +1,18 @@
 export const SECTIONS = [
-	{ id: 'scada', name: 'Scada' },
+	{ id: 'generative', name: 'Generative' },
 	{ id: 'networking', name: 'Networking' },
-	{ id: 'guidelines', name: 'Guidelines' }
+	{ id: 'guidelines', name: 'Guidelines' },
+	{ id: 'tools', name: 'Tools' }
 ];
 
 export const TOOLS = [
 	{
 		id: 'ahu',
 		name: 'AHU',
-		tagline: 'Automatic AHU Generator',
+		tagline: 'AHU Generator',
 		description:
 			'',
-		section: 'scada',
+		section: 'generative',
 		url: 'https://gorjanpesovski.github.io/auto-ahu',
 		icon: 'tools/auto_ahu.svg',
 		openInPage: true
@@ -19,10 +20,10 @@ export const TOOLS = [
 	{
 		id: 'settings',
 		name: 'Settings',
-		tagline: 'Automatic Settings Generator',
+		tagline: 'Settings Generator',
 		description:
 			'',
-		section: 'scada',
+		section: 'generative',
 		url: 'https://gorjanpesovski.github.io/auto-settings',
 		icon: 'tools/auto_settings.svg',
 		openInPage: true
@@ -33,7 +34,7 @@ export const TOOLS = [
 		tagline: 'Main Screen Generator',
 		description:
 			'',
-		section: 'scada',
+		section: 'generative',
 		url: 'https://gorjanpesovski.github.io/auto-main',
 		icon: 'tools/auto_main.svg',
 		openInPage: true
@@ -41,12 +42,12 @@ export const TOOLS = [
 	{
 		id: 'pathfinder',
 		name: 'Pathfinder',
-		tagline: '...',
+		tagline: 'Floor plan, Hydronic Station, Network Topology',
 		description:
 			'',
-		section: 'scada',
+		section: 'tools',
 		url: 'https://gorjanpesovski.github.io/pathfinder',
-		icon: 'tools/auto_main.svg',
+		icon: 'tools/pathfinder.svg',
 		openInPage: true
 	},
 	{

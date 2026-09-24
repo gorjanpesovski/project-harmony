@@ -94,7 +94,9 @@
     </div>
   </div>
 
-  <div class="header-actions"></div>
+  <div class="header-actions">
+    <a class="header-link" href="{base}/resources">Resources</a>
+  </div>
 </div>
 
 <main class="app-layout">
@@ -135,17 +137,6 @@
 </main>
 
 <style>
-  :global(body) {
-    min-height: 100dvh;
-    width: 100vw;
-    font-family: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
-    margin: 0;
-    padding: 24px;
-    background-color: #f1f5f9;
-    color: #0f172a;
-    box-sizing: border-box;
-  }
-
   @keyframes rise {
     from {
       opacity: 0;
@@ -208,6 +199,7 @@
     margin-right: 10px;
     will-change: transform;
     animation: spin-hold 3.6s linear infinite paused;
+    view-transition-name: harmony-logo;
   }
 
   .logo:hover {
@@ -225,6 +217,29 @@
     min-height: 38px;
   }
 
+  .header-link {
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1E293B;
+    text-decoration: none;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .header-link:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  }
+
+  .header-link:focus-visible {
+    outline: none;
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+  }
+
   .app-layout {
     display: flex;
     align-items: center;
@@ -232,6 +247,7 @@
     max-width: 1800px;
     min-height: calc(100dvh - 48px - 70px);
     margin: 0 auto;
+    view-transition-name: tools-content;
   }
 
   .sections {

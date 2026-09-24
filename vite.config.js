@@ -1,7 +1,7 @@
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { TOOLS } from './src/lib/tools.js';
 
@@ -9,18 +9,23 @@ import { TOOLS } from './src/lib/tools.js';
 // works where git is unavailable (a source tarball, a container without git).
 function git(args, fallback) {
 	try {
-		return execSync(`git ${args}`, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+		return execFileSync('git', args, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || fallback;
 	} catch {
 		return fallback;
 	}
 }
 
-// The patch number is the commit count, so every commit bumps the version.
-// Major and minor stay hand-managed in package.json.
-// Note: CI must check out with fetch-depth 0, or the count is always 1.
+// The patch number counts the commits since package.json's version was last
+// changed, so every commit bumps it and a hand-made major/minor bump resets it
+// to 0. Major and minor stay hand-managed in package.json.
+// Note: CI must check out with fetch-depth 0, or the count is wrong.
 const [major, minor] = JSON.parse(readFileSync('./package.json', 'utf8')).version.split('.');
-const APP_VERSION = `v${major}.${minor}.${git('rev-list --count HEAD', '0')}`;
-const APP_COMMIT = git('rev-parse --short HEAD', 'dev');
+const versionCommit = git(['log', '-1', '--format=%H', '-G', '"version"', '--', 'package.json'], '');
+const patch = versionCommit
+	? git(['rev-list', '--count', `${versionCommit}..HEAD`], '0')
+	: git(['rev-list', '--count', 'HEAD'], '0');
+const APP_VERSION = `v${major}.${minor}.${patch}`;
+const APP_COMMIT = git(['rev-parse', '--short', 'HEAD'], 'dev');
 
 const TOOL_URLS = new Set(TOOLS.map((tool) => tool.url));
 
