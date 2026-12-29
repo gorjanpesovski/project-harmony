@@ -1,0 +1,23 @@
+{
+  "name": "harmony",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "vite dev --port 5280",
+    "build": "vite build",
+    "start": "node start.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "diff": "^8.0.2"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-node": "^5.4.0",
+    "@sveltejs/kit": "^2.63.0",
+    "@sveltejs/vite-plugin-svelte": "^7.1.2",
+    "svelte": "^5.56.1",
+    "vite": "^8.0.16"
+  }
+}

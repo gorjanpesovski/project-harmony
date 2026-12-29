@@ -1,0 +1,90 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f1f5f9;
+  font-family: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
+  color: #0f172a;
+}
+
+button, input, select, textarea { font-family: inherit; }
+
+h1, h2 {
+  margin: 0;
+  font-family: Sora, 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #1e293b;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d4ed8;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) { background: #eff6ff; }
+.button.primary { border-color: #1d4ed8; background: #1d4ed8; color: #ffffff; }
+.button.primary:hover:not(:disabled) { background: #1e40af; }
+.button.quiet { border-color: #e2e8f0; color: #334155; }
+.button.quiet:hover:not(:disabled) { background: #f1f5f9; }
+.button:disabled { cursor: default; opacity: 0.5; }
+
+.field {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  font-size: 13px;
+  color: #0f172a;
+}
+
+textarea.field { height: auto; padding: 8px 10px; resize: vertical; line-height: 1.45; }
+
+.field:focus-visible, select:focus-visible {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.button:focus-visible, a:focus-visible, button:focus-visible, input[type="checkbox"]:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+
+input[type="checkbox"] { width: 15px; height: 15px; margin: 0; accent-color: #2563eb; }
+
+.error {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: #fee2e2;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #991b1b;
+}
+
+.empty { margin: 0; padding: 32px 24px; font-size: 13.5px; line-height: 1.5; text-align: center; color: #64748b; }
+
+.card { border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); }
+
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 24px 56px; }
+.page > h1 { font-size: 22px; }
+.page > .lead { max-width: 70ch; margin: 8px 0 24px; font-size: 13.5px; line-height: 1.55; color: #475569; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
